@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>4DSOUND — Spatial Audio Market Research Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1F3556;
+  --bronze:#8A6D3B;
+  --charcoal:#333333;
+  --paper:#fbfaf7;
+  --panel:#ffffff;
+  --line:#ded8cc;
+  --muted:#6d6a63;
+  --indigo-tint:#edf2f8;
+  --bronze-tint:#f5efe4;
+  --red:#9d4b4b;
+  --green:#3f6a52;
+  --positive:#244f3d;
+  --fh:'DM Sans', Arial, sans-serif;
+  --fb:'Source Serif 4', Georgia, serif;
+  --shadow:0 10px 35px rgba(31,53,86,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--charcoal);font-family:var(--fb);line-height:1.7}
+a{color:var(--indigo);text-decoration:none}
+a:hover{text-decoration:underline}
+.report{max-width:1100px;margin:0 auto;background:transparent}
+.cover{padding:64px 28px 24px;background:linear-gradient(180deg,var(--indigo) 0%, #29446d 100%);color:#fff}
+.cover-eyebrow{font-family:var(--fh);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.cover h1{font-family:var(--fh);font-size:clamp(34px,6vw,60px);line-height:1.02;margin:18px 0 14px;max-width:12ch}
+.cover-tagline{font-size:20px;max-width:56ch;opacity:.92;margin:0 0 28px}
+.cover-meta{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cover-meta-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:14px;border-radius:14px;font-family:var(--fh);font-size:14px}
+.cover-meta-item strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.75;margin-bottom:6px}
+.cover-stripe{height:10px;background:linear-gradient(90deg,var(--bronze),#b69863,var(--indigo))}
+.toc{display:flex;gap:16px;flex-wrap:wrap;padding:18px 28px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.toc a{font-family:var(--fh);font-size:14px;color:var(--muted)}
+.body{padding:34px 28px 56px}
+section{margin:0 0 52px}
+.divider{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.divider::after{content:'';height:1px;background:var(--line);flex:1}
+.divider-label{font-family:var(--fh);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+h2{font-family:var(--fh);font-size:34px;line-height:1.12;color:var(--indigo);margin:0 0 14px}
+h3{font-family:var(--fh);font-size:20px;line-height:1.25;color:var(--indigo);margin:24px 0 8px}
+h4{font-family:var(--fh);font-size:18px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 14px;max-width:78ch}
+.exec-box,.note,.pull,.person,.scenario,.table-wrap, .stat{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.exec-box{padding:22px;border-radius:var(--radius)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.stat{padding:18px;border-radius:16px}
+.stat-n{font-family:var(--fh);font-size:28px;color:var(--indigo);font-weight:700}
+.stat-l{font-family:var(--fh);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.stat.bronze{background:var(--bronze-tint)}
+.stat.red{background:#f8eded}.stat.green{background:#edf6f0}
+.pull{padding:20px 22px;border-left:4px solid var(--bronze);border-radius:0 16px 16px 0;margin:22px 0}
+.pull p{font-size:22px;line-height:1.45;margin:0 0 10px}.pull cite{font-family:var(--fh);font-style:normal;color:var(--muted);font-size:13px}
+.note{padding:16px 18px;border-radius:14px;background:var(--bronze-tint)}
+.table-wrap{overflow:auto;border-radius:18px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--fh);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#faf8f3;text-align:left}
+td{font-size:16px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-family:var(--fh);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.b-live{background:#eaf4ec;color:var(--positive)}
+.b-pipe{background:#eef2f7;color:var(--indigo)}
+.b-high{background:#f7e8e8;color:#8b3f3f}.b-med{background:#f7f1e5;color:var(--bronze)}
+.people-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.person{padding:20px;border-radius:18px}.person.adv{background:var(--indigo-tint)}
+.person-name{font-family:var(--fh);font-size:20px;color:var(--indigo);font-weight:700}
+.person-role{font-family:var(--fh);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);margin:5px 0 10px}
+.person-bio{margin:0}
+.timeline{display:grid;gap:14px}
+.tl-item{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl-label{font-family:var(--fh);font-weight:700;color:var(--indigo)}
+.tl-text{margin:0}
+.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 28px}
+.scenario{padding:20px;border-radius:18px}.scenario.bull{background:#edf6f0}.scenario.bear{background:#f8eded}
+.scenario ul{margin:0;padding-left:20px}
+.footnote{padding:28px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:900px){.cover-meta,.stats,.people-grid,.scenarios{grid-template-columns:1fr 1fr}.tl-item{grid-template-columns:1fr}.toc{position:static}}
+@media (max-width:640px){.cover-meta,.stats,.people-grid,.scenarios{grid-template-columns:1fr}.body,.cover,.toc{padding-left:18px;padding-right:18px}h2{font-size:28px}.pull p{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="report">
+<header class="cover">
+  <div class="cover-eyebrow">Market Research &amp; Investment Analysis · June 2026</div>
+  <h1>4DSOUND — Spatial Audio &amp; Immersive Sound Market Research Report</h1>
+  <p class="cover-tagline">A strategic market and positioning analysis centered on 4DSOUND’s role across immersive venues, cultural institutions, creative studios, and research-led spatial audio ecosystems.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Company</strong>4DSOUND</div>
+    <div class="cover-meta-item"><strong>Stage</strong>Growth / ecosystem build-out</div>
+    <div class="cover-meta-item"><strong>Sector</strong>Spatial audio, immersive experience technology</div>
+    <div class="cover-meta-item"><strong>HQ</strong>Amsterdam / European operating network</div>
+    <div class="cover-meta-item"><strong>Date</strong>June 2026</div>
+  </div>
+</header>
+
+<div class="cover-stripe"></div>
+
+<nav class="toc" aria-label="Report sections">
+  <a href="#exec">Executive Summary</a>
+  <a href="#industry">Industry</a>
+  <a href="#company">Company</a>
+  <a href="#products">Products</a>
+  <a href="#traction">Traction</a>
+  <a href="#revenue">Revenue</a>
+  <a href="#competitive">Competitive</a>
+  <a href="#audience">Audience</a>
+  <a href="#people">People</a>
+  <a href="#funding">Funding</a>
+  <a href="#outlook">Outlook &amp; Risks</a>
+</nav>
+
+<main class="body">
+  <section id="exec">
+    <div class="divider"><span class="divider-label">Executive Summary</span></div>
+    <h2>Investment Overview</h2>
+    <div class="exec-box">
+      <p>4DSOUND occupies a differentiated position inside the broader immersive sound market by combining software, hardware systems, content, education, and institutional ecosystem development rather than selling only a conventional pro-audio toolchain.[file:43][file:79]</p>
+      <p>The strongest strategic rationale lies in premium B2B and institutional markets where artistic credibility, flagship installations, and long-term node effects matter more than mass consumer distribution, particularly across cultural institutions, immersive venues, creative studios, and research environments.[file:43][file:78]</p>
+    </div>
+  </section>
+
+  <section id="industry">
+    <div class="divider"><span class="divider-label">Industry Overview</span></div>
+    <h2>Spatial audio sits inside a much larger immersive experience economy</h2>
+    <p>The internal and external research set places 4DSOUND inside a layered market spanning immersive audio authoring, immersive audio solutions, location-based immersive entertainment, creative and cultural industries, and selected premium hospitality or wellness applications.[file:42][file:43]</p>
+    <h3>Most relevant market layers</h3>
+    <p>The directly relevant layers are venue and installation systems, immersive authoring software, codec and SDK infrastructure, experiential art platforms, and consumer playback ecosystems, but 4DSOUND’s commercial relevance is concentrated in the first three rather than in mass-market consumer audio.[file:42][file:43]</p>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-n">$1.6bn</div><div class="stat-l">Immersive audio authoring anchor, 2024</div></div>
+      <div class="stat bronze"><div class="stat-n">$11.6bn</div><div class="stat-l">Immersive audio solutions forecast, 2031</div></div>
+      <div class="stat red"><div class="stat-n">$114bn</div><div class="stat-l">Immersive entertainment note, 2024</div></div>
+      <div class="stat green"><div class="stat-n">$426.8bn</div><div class="stat-l">Immersive entertainment note, 2030</div></div>
+    </div>
+
+    <div class="pull">
+      <p>4DSOUND should be benchmarked against a focused premium serviceable market, not against the entire experience economy headline, because its real opportunity set is institutional, venue-led, and ecosystem-driven.</p>
+      <cite>Derived from internal market segmentation and market-size anchors [file:42][file:43]</cite>
+    </div>
+
+    <h3>Segment structure</h3>
+    <p>The internal segmentation framework defines eight addressable segments: Cultural &amp; Public Institutions, Festivals &amp; Live Events, Immersive &amp; Experience Venues, Hospitality / Wellness / Lifestyle, Brand / Luxury / Agencies, Creative Studios &amp; Production, Education &amp; Research, and Individual Creators &amp; Studios.[file:43]</p>
+    <h3>Decision-useful operating clusters</h3>
+    <p>For planning and investment analysis, the most decision-useful clusters are Cultural Public Institutions, Immersive Experience Venues, Creative Studios / Production, and Education &amp; Research because those groups best map to 4DSOUND’s current offers, price bands, and sales motion.[file:43][file:79]</p>
+  </section>
+
+  <section id="company">
+    <div class="divider"><span class="divider-label">Company Profile</span></div>
+    <h2>4DSOUND is a spatial audio platform, system integrator, and cultural network builder</h2>
+    <p>4DSOUND combines software licensing, installed systems, content commissions, residencies, workshops, consulting, and collaborative venue projects into a single ecosystem strategy rather than a narrow single-product business.[file:43][file:79]</p>
+    <p>The model is designed to increase node density, creator participation, and content generation over time, with internal strategy materials explicitly linking network expansion to future licensing and royalty value creation.[file:43]</p>
+    <div class="note">
+      <p><strong>Strategic note.</strong> The company’s moat is partly infrastructural: each node, venue, or certified space can increase software usage, artist adoption, content creation, and long-term strategic relevance across the ecosystem.[file:43][file:78]</p>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="divider"><span class="divider-label">Products &amp; Services</span></div>
+    <h2>Layered products support both flagship deals and recurring revenue</h2>
+    <p>The internal revenue architecture spans installed systems and venues, touring and pop-up experiences, content and commissions, software licensing, education and training, and consulting / system design.[file:43]</p>
+    <h3>Installed systems and immersive venues</h3>
+    <p>This offer combines the 48.9 system, OmniGrid, software suite, installation, training, and content into long-term anchor accounts that create reference value, recurring software revenue, and ecosystem presence.[file:43]</p>
+    <h3>Software, education, and services</h3>
+    <p>Software licensing, workshops, certifications, residencies, and consulting provide shorter-cycle entry points with better scalability, supporting community growth and future upsell into system purchases or partnerships.[file:43][file:79]</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Installed Systems / Venues</th>
+            <th>Software / Education / Services</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Primary User</td><td>Museums, venues, studios, institutions</td><td>Creators, labs, universities, partner studios</td></tr>
+          <tr><td>Key Markets</td><td>Cultural, immersive, flagship spaces</td><td>Creative studios, education, community, R&amp;D</td></tr>
+          <tr><td>Pricing</td><td>Typically €100k–€400k+ deal bands</td><td>Typically €400–€50k depending on format</td></tr>
+          <tr><td>Revenue Driver</td><td>Capex + recurring software + support</td><td>Recurring software, service and training revenue</td></tr>
+          <tr><td>CAC Profile</td><td>High-touch, longer sales cycles</td><td>Lower-touch, faster conversion</td></tr>
+          <tr><td>Creator Earnings</td><td>Indirect via commissions and co-productions</td><td>Indirect via training, creative access, platform use</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="traction">
+    <div class="divider"><span class="divider-label">Traction</span></div>
+    <h2>Node rollout and flagship references are the clearest traction signals</h2>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Active nodes highlighted in rollout</div></div>
+      <div class="stat bronze"><div class="stat-n">3+</div><div class="stat-l">Pipeline / opening nodes for 2026</div></div>
+      <div class="stat green"><div class="stat-n">8</div><div class="stat-l">Primary addressable segments</div></div>
+      <div class="stat"><div class="stat-n">Tier A/B</div><div class="stat-l">Prioritization across key buyers</div></div>
+    </div>
+
+    <div class="pull">
+      <p>The active and pipeline footprint includes MONOM Berlin, Amsterdam, Lobe Vancouver, and openings or pipeline work in Paris, London, and Mexico City, alongside high-visibility institutions such as Mercer Labs and Barbican.</p>
+      <cite>Internal ecosystem rollout notes [file:43][file:78]</cite>
+    </div>
+
+    <p>Because 4DSOUND is not a pure-play consumer SaaS company, traction should be read through node density, flagship institutional references, repeatable deal archetypes, and the breadth of cross-sell between systems, software, content, and education.[file:43][file:79]</p>
+  </section>
+
+  <section id="revenue">
+    <div class="divider"><span class="divider-label">Revenue Model</span></div>
+    <h2>Revenue mixes high-ticket anchor deals with scalable software and education</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Revenue Stream</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Core systems</td><td>Installed system purchases and leases</td><td><span class="badge b-live">Live</span></td></tr>
+          <tr><td>Creative output</td><td>Content commissions and archive licensing</td><td><span class="badge b-live">Live</span></td></tr>
+          <tr><td>Software</td><td>Playback, production, studio, and education licenses</td><td><span class="badge b-live">Live</span></td></tr>
+          <tr><td>Education</td><td>Certification, workshops, residencies, university formats</td><td><span class="badge b-pipe">Scaling</span></td></tr>
+          <tr><td>Services</td><td>Consulting, system design, on-site production</td><td><span class="badge b-pipe">Scaling</span></td></tr>
+          <tr><td>Ecosystem</td><td>Future node-based licensing and ecosystem value capture</td><td><span class="badge b-pipe">Strategic</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The internal model frames software licensing as the most scalable stream, with materially better margin characteristics than installed systems, while workshops and consulting create lower-friction revenue and pipeline formation around larger flagship accounts.[file:43]</p>
+  </section>
+
+  <section id="competitive">
+    <div class="divider"><span class="divider-label">Competitive Analysis</span></div>
+    <h2>4DSOUND competes across systems, software, and ecosystem positioning</h2>
+    <p>The competitive field includes experiential spatial platforms, pro-audio immersive system vendors, software-first authoring and format providers, and infrastructure or standards players.[file:42][file:43]</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Competitor</th>
+            <th>Category</th>
+            <th>Rights-Cleared</th>
+            <th>Consumer App</th>
+            <th>Artist Royalties</th>
+            <th>Key Gap vs. 4DSOUND</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:var(--indigo-tint);">
+            <td style="color:var(--positive);font-weight:700;font-family:var(--fh);">4DSOUND</td>
+            <td>Experiential platform + system + software</td>
+            <td>No broad catalog proposition</td>
+            <td>No mass consumer app</td>
+            <td>Indirect through commissions / ecosystem ambition</td>
+            <td>Strength is artistic depth and venue-led ecosystem design</td>
+          </tr>
+          <tr><td>L-Acoustics (L-ISA)</td><td>Pro-audio immersive system</td><td>No</td><td>No</td><td>No platform royalty model</td><td>More standardized, less culturally differentiated</td></tr>
+          <tr><td>d&amp;b Soundscape</td><td>Pro-audio immersive system</td><td>No</td><td>No</td><td>No platform royalty model</td><td>Hardware-led and venue-focused rather than ecosystem-led</td></tr>
+          <tr><td>Meyer Sound</td><td>Spatial / acoustic venue systems</td><td>No</td><td>No</td><td>No</td><td>Acoustics-first reputation, weaker art-platform identity</td></tr>
+          <tr><td>Spatial</td><td>Software-led location audio</td><td>No broad rights proposition</td><td>Limited / B2B-facing</td><td>No clear royalty model</td><td>Less bespoke artistic and system-depth positioning</td></tr>
+          <tr><td>Dolby Atmos</td><td>Format / workflow ecosystem</td><td>Format, not venue-led rights model</td><td>Yes, via device ecosystems</td><td>No direct creator royalty layer</td><td>Mass-market standardization, not premium installation culture</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The key strategic challenge is that larger competitors win on standardization, sales force, and installed base, while 4DSOUND wins when the buyer values differentiation, curatorial credibility, and immersive experience design over default procurement logic.[file:42][file:43]</p>
+  </section>
+
+  <section id="audience">
+    <div class="divider"><span class="divider-label">Target Audience</span></div>
+    <h2>Priority customers are institutional and premium B2B buyers</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Segment</th><th>Demographics</th><th>Core Pain Points</th><th>Buying Behaviour</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cultural &amp; Public Institutions</td><td>Museums, foundations, biennales, media-art spaces</td><td>Need artistic legitimacy, public visibility, autonomous long-term systems</td><td>Long cycles, funding-led, curator and technical stakeholder driven</td></tr>
+          <tr><td>Immersive Experience Venues</td><td>Commercial immersive museums, branded spaces, XR venues</td><td>Need standout visitor experiences, high refresh value, content upgrades</td><td>Commercial ROI logic, founder / creative director led, flagship oriented</td></tr>
+          <tr><td>Education &amp; Research / Creative Studios</td><td>Universities, labs, studios, advanced creators</td><td>Need experimental platforms, licensing flexibility, training and research fit</td><td>Partnership-led, grant-supported, medium to long cycle, high strategic value</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="people">
+    <div class="divider"><span class="divider-label">People</span></div>
+    <h2>Relevant buyer and stakeholder map</h2>
+    <div class="people-grid">
+      <div class="person"><div class="person-name">Museum Director / Chief Curator</div><div class="person-role">Institutional buyer</div><p class="person-bio">Primary decision-maker for cultural institutions seeking long-term artistic credibility, public relevance, and innovation-led programming.[file:79]</p></div>
+      <div class="person"><div class="person-name">Creative Director / Experience Director</div><div class="person-role">Venue / brand buyer</div><p class="person-bio">Owns the sensory and experiential ambition of immersive venues, branded spaces, and commercial flagship projects.[file:79]</p></div>
+      <div class="person adv"><div class="person-name">Technical Director / Integrator</div><div class="person-role">Implementation stakeholder</div><p class="person-bio">Evaluates feasibility, system autonomy, integration complexity, and ongoing support requirements across venues and institutions.[file:79]</p></div>
+      <div class="person adv"><div class="person-name">Professor / Lab Director / Research Lead</div><div class="person-role">Research partner</div><p class="person-bio">Shapes adoption in education, research labs, and innovation consortia where software licensing, experimentation, and partnerships matter more than mass deployment.[file:79]</p></div>
+    </div>
+  </section>
+
+  <section id="funding">
+    <div class="divider"><span class="divider-label">Funding &amp; Capital History</span></div>
+    <h2>Capital need is tied to productization and ecosystem expansion</h2>
+
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-label">Current phase</div><p class="tl-text">Internal strategy materials frame the business around network density, system nodes, software-user growth, and content enrichment as core value drivers.[file:43]</p></div>
+      <div class="tl-item"><div class="tl-label">H1–H2 horizon</div><p class="tl-text">Near- to mid-term growth is focused on network formation, GTM discipline, regional expansion, and strategic alliances across Europe, the Americas, and Asia.[file:43]</p></div>
+      <div class="tl-item"><div class="tl-label">H3 horizon</div><p class="tl-text">Longer-term upside depends on horizontal expansion into more complex adjacent markets and potentially broader software or ecosystem monetization layers.[file:43]</p></div>
+    </div>
+
+    <div class="note">
+      <p><strong>Capital implication.</strong> The primary investment question is not just how to finance more installations, but how to standardize enough of the stack to scale revenue without eroding the differentiated artistic and institutional positioning that underpins pricing power.[file:43]</p>
+    </div>
+  </section>
+
+  <section id="outlook">
+    <div class="divider"><span class="divider-label">Outlook &amp; Risk Assessment</span></div>
+    <h2>Upside is strong if node expansion becomes repeatable</h2>
+
+    <div class="scenarios">
+      <div class="scenario bull">
+        <h4>Bull Case</h4>
+        <ul>
+          <li>Flagship nodes convert into repeatable regional account archetypes.</li>
+          <li>Software and education meaningfully increase recurring revenue quality.</li>
+          <li>Institutional and immersive venue references improve pricing power.</li>
+          <li>Ecosystem density increases creator output and long-term licensing value.</li>
+        </ul>
+      </div>
+      <div class="scenario bear">
+        <h4>Bear Case</h4>
+        <ul>
+          <li>Business remains too bespoke to scale operationally.</li>
+          <li>Large pro-audio vendors absorb most commercial venue demand.</li>
+          <li>Sales cycles stay long while smaller offers remain under-productized.</li>
+          <li>Node rollout expands visibility without sufficient recurring monetization.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Key strategic risks</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Risk</th><th>Severity</th><th>Assessment</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Operational complexity</td><td><span class="badge b-high">High</span></td><td>The model mixes hardware, software, content, and services, which can slow repeatability if offers are not simplified.[file:43]</td></tr>
+          <tr><td>Competitive standardization pressure</td><td><span class="badge b-high">High</span></td><td>Larger immersive audio vendors can outcompete on procurement familiarity, partner networks, and installed base.[file:42][file:43]</td></tr>
+          <tr><td>Long institutional sales cycles</td><td><span class="badge b-med">Medium</span></td><td>Priority segments such as museums and universities offer strategic value but often convert slowly and depend on funding cycles.[file:43][file:79]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pull">
+      <p>The strongest path forward is not to mimic mass-market audio software, but to productize the premium ecosystem model: flagship systems as anchors, software and education as repeatable recurring layers, and node expansion as the force multiplier.</p>
+      <cite>Strategic synthesis from internal segmentation, rollout, and revenue architecture [file:43][file:78][file:79]</cite>
+    </div>
+  </section>
+</main>
+
+<footer class="footnote">
+  <p><strong>Disclaimer.</strong> This document is a strategic research report derived from prior internal and external research materials. Market figures and scenario framing are directional and intended for investor preparation, positioning, and planning rather than audited financial use.[file:42][file:43]</p>
+  <p>Sources include the SONOSPACE / MONOM / 4DSOUND customer-market segmentation framework, client segmentation files, and the compiled market research workbook.[file:42][file:43][file:78][file:79]</p>
+</footer>
+</div>
+</body>
+</html>
